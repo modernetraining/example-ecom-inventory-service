@@ -2,11 +2,11 @@ package com.example.ecom.inventory.repository;
 
 import com.example.ecom.inventory.model.Inventory;
 import com.example.ecom.inventory.model.QInventory;
-import com.mysema.query.jpa.impl.JPAQuery;
+import com.querydsl.jpa.impl.JPAQuery;
 import org.springframework.stereotype.Repository;
 
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
 
 @Repository
@@ -18,10 +18,10 @@ public class InventoryRepositoryImpl implements InventoryRepositoryCustom {
     @Override
     public List<Inventory> findInventoryByProductId(String productId) {
         QInventory qInventory = QInventory.inventory;
-        JPAQuery query = new JPAQuery(entityManager);
+        JPAQuery<Inventory> query = new JPAQuery<>(entityManager);
 
         return query.from(qInventory)
                 .where(qInventory.productId.eq(productId))
-                .list(qInventory);
+                .fetch();
     }
 }
